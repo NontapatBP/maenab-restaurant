@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แม่แนบ · ข้าวแกงปักษ์ใต้</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@300;400;600;700;900&family=Noto+Sans+Thai:wght@300;400;500;600&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fire: #E84A2F;
+  --ember: #C0392B;
+  --gold: #D4A017;
+  --saffron: #F0A500;
+  --cream: #FDF5E6;
+  --ink: #120800;
+  --brown: #4A1C00;
+  --smoke: rgba(255,255,255,0.03);
+  --leaf: #1E4A1A;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Noto Sans Thai',sans-serif;
+  background:var(--ink);
+  color:var(--cream);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cursor{
+  width:12px;height:12px;
+  background:var(--fire);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,background 0.3s,width 0.3s,height 0.3s;
+  mix-blend-mode:screen;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1.5px solid rgba(212,160,23,0.6);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all 0.25s ease;
+}
+body:hover .cursor{background:var(--saffron)}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+  pointer-events:none;z-index:1000;opacity:0.5;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:1.2rem 3rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:all 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+nav.scrolled{
+  background:rgba(18,8,0,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(212,160,23,0.15);
+  padding:0.8rem 3rem;
+}
+.nav-logo{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:900;font-size:1.2rem;
+  color:var(--gold);
+  text-decoration:none;
+  letter-spacing:1px;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo::before{content:'🌶️';font-size:1rem}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;font-size:0.85rem;
+  letter-spacing:1px;
+  transition:color 0.3s;
+  font-family:'Noto Sans Thai';
+}
+.nav-links a:hover{color:var(--gold)}
+
+/* ═══════════ HERO ═══════════ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232,74,47,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(212,160,23,0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 50% at 20% 60%, rgba(30,74,26,0.12) 0%, transparent 55%),
+    linear-gradient(170deg, #1A0600 0%, #0D0300 40%, #180800 100%);
+}
+
+/* Animated flame particles */
+.particles{position:absolute;inset:0;pointer-events:none}
+.particle{
+  position:absolute;
+  width:3px;height:3px;
+  background:var(--fire);
+  border-radius:50%;
+  animation:rise linear infinite;
+  opacity:0;
+}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(0) scale(1);filter:blur(0)}
+  10%{opacity:0.8}
+  90%{opacity:0.2}
+  100%{opacity:0;transform:translateY(-120vh) scale(0.2);filter:blur(3px)}
+}
+
+/* spinning batik ring */
+.hero-ring{
+  position:absolute;
+  width:min(700px,90vw);height:min(700px,90vw);
+  border-radius:50%;
+  border:1px solid rgba(212,160,23,0.12);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  animation:spinSlow 40s linear infinite;
+}
+.hero-ring::before{
+  content:'';position:absolute;inset:20px;
+  border-radius:50%;
+  border:1px dashed rgba(212,160,23,0.08);
+}
+.hero-ring::after{
+  content:'';position:absolute;inset:40px;
+  border-radius:50%;
+  border:1px solid rgba(232,74,47,0.06);
+  animation:spinSlow 30s linear infinite reverse;
+}
+@keyframes spinSlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-content{
+  position:relative;z-index:2;
+  padding:2rem;
+  max-width:900px;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.7rem;letter-spacing:5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:2rem;
+  opacity:0;
+  animation:fadeUp 1s 0.3s forwards cubic-bezier(0.16,1,0.3,1);
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;
+  width:40px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.hero-eyebrow::after{
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+.hero-title{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:900;
+  font-size:clamp(4rem,14vw,9rem);
+  line-height:0.9;
+  letter-spacing:-2px;
+  color:#fff;
+  text-shadow:0 0 80px rgba(232,74,47,0.3),0 4px 40px rgba(0,0,0,0.8);
+  opacity:0;
+  animation:fadeUp 1.2s 0.5s forwards cubic-bezier(0.16,1,0.3,1);
+}
+.hero-title-accent{
+  display:block;
+  background:linear-gradient(135deg,var(--saffron) 0%,var(--gold) 40%,#FFD700 70%,var(--saffron) 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 4s linear 2s infinite;
+  font-size:clamp(2rem,6vw,4rem);
+  font-weight:300;
+  letter-spacing:4px;
+  display:block;
+  margin-top:0.3em;
+}
+@keyframes shimmer{
+  0%{background-position:0% center}
+  100%{background-position:200% center}
+}
+
+.hero-sub{
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  color:rgba(255,255,255,0.5);
+  margin-top:1.5rem;
+  letter-spacing:2px;
+  font-weight:300;
+  opacity:0;
+  animation:fadeUp 1s 0.9s forwards;
+}
+
+.hero-cta{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  margin-top:3rem;
+  opacity:0;
+  animation:fadeUp 1s 1.1s forwards;
+}
+.btn-fire{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--fire),var(--ember));
+  color:#fff;border:none;
+  padding:16px 44px;
+  border-radius:3px;
+  font-family:'Noto Sans Thai';font-size:1rem;font-weight:600;
+  cursor:pointer;text-decoration:none;
+  display:inline-block;
+  letter-spacing:1px;
+  transition:all 0.4s;
+  box-shadow:0 8px 30px rgba(232,74,47,0.4),0 0 0 0 rgba(232,74,47,0.2);
+}
+.btn-fire::before{
+  content:'';position:absolute;
+  top:-50%;left:-60%;
+  width:40%;height:200%;
+  background:rgba(255,255,255,0.2);
+  transform:skewX(-20deg);
+  transition:left 0.5s;
+}
+.btn-fire:hover::before{left:120%}
+.btn-fire:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 48px rgba(232,74,47,0.6),0 0 0 8px rgba(232,74,47,0.08);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--gold);border:1.5px solid rgba(212,160,23,0.5);
+  padding:16px 44px;border-radius:3px;
+  font-family:'Noto Sans Thai';font-size:1rem;
+  cursor:pointer;text-decoration:none;display:inline-block;
+  letter-spacing:1px;
+  transition:all 0.35s;
+}
+.btn-ghost:hover{
+  background:rgba(212,160,23,0.08);
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+
+.scroll-indicator{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.25);
+  font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;
+  animation:pulse 2s ease-in-out infinite;
+}
+.scroll-line{
+  width:1px;height:50px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine{
+  0%{transform:scaleY(0);transform-origin:top;opacity:0}
+  50%{opacity:1}
+  100%{transform:scaleY(1);opacity:0;transform-origin:top}
+}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:0.9}}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══════════ MARQUEE ═══════════ */
+.marquee-wrap{
+  background:linear-gradient(90deg,var(--ember),var(--fire),var(--ember));
+  padding:1rem 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,0.1);
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.marquee-track{
+  display:flex;gap:3rem;
+  animation:marquee 20s linear infinite;
+  white-space:nowrap;
+}
+.marquee-item{
+  font-size:0.75rem;letter-spacing:3px;
+  font-family:'Noto Sans Thai';font-weight:300;
+  color:rgba(255,255,255,0.9);
+  flex-shrink:0;
+}
+.marquee-dot{color:rgba(255,255,255,0.4)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════ SECTIONS SHARED ═══════════ */
+section{padding:8rem 2rem;position:relative}
+
+.label{
+  display:inline-block;
+  font-size:0.65rem;letter-spacing:5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1rem;
+  opacity:0.8;
+}
+.section-title{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:900;
+  font-size:clamp(2.2rem,5vw,4rem);
+  line-height:1.1;
+  color:#fff;
+  margin-bottom:1.2rem;
+}
+.section-title em{
+  font-style:normal;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(212,160,23,0.7);
+}
+.body-text{
+  font-size:1rem;
+  color:rgba(255,255,255,0.55);
+  line-height:1.9;
+  max-width:520px;
+}
+
+/* ═══════════ ABOUT ═══════════ */
+.about-section{
+  background:linear-gradient(170deg,#0A0200 0%,#160600 50%,#0A0200 100%);
+}
+.about-inner{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1.2fr;
+  gap:6rem;align-items:center;
+}
+
+/* owner photo */
+.owner-frame-outer{
+  position:relative;display:flex;justify-content:center;
+}
+.owner-hexagon{
+  position:relative;
+  width:300px;height:340px;
+}
+.photo-container{
+  width:260px;height:300px;
+  clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  overflow:hidden;
+  background:linear-gradient(135deg,#3D1206,#6B2A0A);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto;
+  position:relative;
+  box-shadow:0 0 60px rgba(232,74,47,0.3);
+  transition:box-shadow 0.5s;
+}
+.photo-container:hover{box-shadow:0 0 80px rgba(212,160,23,0.4)}
+.photo-container img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+.photo-placeholder{
+  text-align:center;padding:2rem;
+  color:rgba(255,255,255,0.4);
+}
+.photo-placeholder .ico{font-size:4rem;display:block;margin-bottom:0.8rem}
+.photo-placeholder p{font-size:0.75rem;line-height:1.7;color:rgba(212,160,23,0.5);font-style:italic}
+
+.hex-ring{
+  position:absolute;
+  width:320px;height:360px;
+  top:-10px;left:-10px;
+  clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background:transparent;
+  border:0;
+  outline:2px solid rgba(212,160,23,0.2);
+  animation:hexPulse 3s ease-in-out infinite;
+}
+@keyframes hexPulse{
+  0%,100%{opacity:0.3;transform:scale(1)}
+  50%{opacity:0.7;transform:scale(1.02)}
+}
+
+.floating-badge{
+  position:absolute;
+  right:-20px;bottom:30px;
+  background:linear-gradient(135deg,var(--fire),var(--ember));
+  color:#fff;
+  border-radius:50%;
+  width:90px;height:90px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:0.6rem;letter-spacing:1px;text-align:center;
+  font-weight:600;
+  box-shadow:0 8px 30px rgba(232,74,47,0.5);
+  animation:floatBadge 3s ease-in-out infinite;
+  line-height:1.4;
+}
+@keyframes floatBadge{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-8px) rotate(3deg)}
+}
+
+.about-text .body-text{max-width:100%}
+.stats-row{
+  display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;
+}
+.stat{border-left:2px solid var(--fire);padding-left:1rem}
+.stat-num{
+  font-family:'Noto Serif Thai',serif;
+  font-size:2rem;font-weight:900;
+  color:var(--gold);display:block;
+}
+.stat-label{font-size:0.75rem;color:rgba(255,255,255,0.4);letter-spacing:1px}
+
+.owner-name{
+  font-family:'Noto Serif Thai',serif;
+  font-size:1.8rem;font-weight:900;
+  color:var(--gold);margin-top:2rem;
+}
+.owner-role{font-size:0.8rem;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-top:4px}
+
+/* ═══════════ SIGNATURE DISH FULL BLEED ═══════════ */
+.signature-strip{
+  padding:0;
+  background:var(--fire);
+  display:flex;align-items:stretch;
+  overflow:hidden;min-height:280px;
+  position:relative;
+}
+.signature-strip::before{
+  content:'🌶️';
+  position:absolute;font-size:30rem;
+  opacity:0.05;right:-4rem;top:-6rem;
+  line-height:1;pointer-events:none;
+}
+.sig-left{
+  flex:1;padding:4rem 3rem 4rem 4rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.sig-left h2{
+  font-family:'Noto Serif Thai',serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:900;color:#fff;
+  line-height:1.1;
+}
+.sig-left p{
+  margin-top:1rem;font-size:0.95rem;
+  color:rgba(255,255,255,0.75);
+  max-width:400px;line-height:1.8;
+}
+.sig-right{
+  width:320px;
+  background:rgba(0,0,0,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;color:rgba(255,255,255,0.5);
+  flex-direction:column;gap:0.5rem;padding:2rem;
+  flex-shrink:0;
+}
+
+/* ═══════════ MENU ═══════════ */
+.menu-section{
+  background:linear-gradient(180deg,#0D0300 0%,#130500 100%);
+  padding-bottom:6rem;
+}
+.menu-header{text-align:center;margin-bottom:4rem}
+.menu-header .body-text{margin:0 auto;text-align:center}
+
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:0.6rem;
+  justify-content:center;margin-top:2.5rem;
+}
+.filter-btn{
+  padding:10px 22px;
+  border-radius:100px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.03);
+  color:rgba(255,255,255,0.5);
+  font-family:'Noto Sans Thai';font-size:0.82rem;
+  cursor:pointer;
+  transition:all 0.3s;
+  letter-spacing:0.5px;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:var(--fire);
+  border-color:var(--fire);
+  color:#fff;
+  box-shadow:0 4px 20px rgba(232,74,47,0.3);
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.5rem;
+  max-width:1200px;margin:2.5rem auto 0;
+}
+
+.menu-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:16px;
+  overflow:hidden;
+  transition:all 0.45s cubic-bezier(0.16,1,0.3,1);
+  cursor:pointer;
+  position:relative;
+}
+.menu-card::after{
+  content:'';
+  position:absolute;inset:0;
+  border-radius:16px;
+  border:1px solid transparent;
+  transition:border-color 0.3s;
+}
+.menu-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  background:rgba(255,255,255,0.06);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(212,160,23,0.2);
+}
+.menu-card:hover::after{border-color:rgba(212,160,23,0.15)}
+
+.card-thumb{
+  height:190px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.card-emoji{
+  font-size:5rem;
+  filter:drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+  transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  z-index:1;position:relative;
+}
+.menu-card:hover .card-emoji{transform:scale(1.2) rotate(-5deg)}
+.card-thumb-bg{
+  position:absolute;inset:0;
+  transition:opacity 0.5s;
+}
+.card-thumb::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(to top,var(--bg-color,#150400),transparent);
+}
+
+.spice-level{
+  position:absolute;top:12px;left:12px;z-index:2;
+  display:flex;gap:3px;
+}
+.spice-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.2);
+}
+.spice-dot.hot{background:var(--fire)}
+
+.card-cat-tag{
+  position:absolute;top:12px;right:12px;z-index:2;
+  font-size:0.62rem;letter-spacing:1.5px;
+  padding:3px 10px;border-radius:100px;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(8px);
+  color:rgba(255,255,255,0.6);
+  text-transform:uppercase;
+}
+
+.card-body{padding:1.2rem 1.4rem 1.4rem}
+.card-name{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:700;font-size:1.05rem;
+  color:#fff;line-height:1.4;margin-bottom:0.5rem;
+}
+.card-desc{font-size:0.78rem;color:rgba(255,255,255,0.4);line-height:1.7}
+
+/* ═══════════ CONTACT ═══════════ */
+.contact-section{
+  background:linear-gradient(170deg,#0A0200 0%,#1A0600 100%);
+}
+.contact-inner{
+  max-width:1000px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:start;
+}
+
+.contact-item{
+  display:flex;align-items:flex-start;gap:1.2rem;
+  padding:1.4rem;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.05);
+  background:rgba(255,255,255,0.02);
+  text-decoration:none;color:inherit;
+  transition:all 0.35s;
+  margin-bottom:1rem;
+}
+.contact-item:hover{
+  background:rgba(212,160,23,0.06);
+  border-color:rgba(212,160,23,0.2);
+  transform:translateX(6px);
+}
+.ci-icon{
+  font-size:1.8rem;width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(232,74,47,0.1);
+  border-radius:10px;flex-shrink:0;
+}
+.ci-label{font-size:0.65rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.ci-value{font-size:0.95rem;color:rgba(255,255,255,0.85);line-height:1.5}
+
+.map-card{
+  border-radius:16px;
+  border:1px solid rgba(212,160,23,0.15);
+  overflow:hidden;
+  background:rgba(255,255,255,0.02);
+  padding:3rem 2rem;
+  text-align:center;
+  height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.5rem;
+}
+.map-icon-big{font-size:5rem;animation:floatBadge 4s ease-in-out infinite}
+.map-card h3{
+  font-family:'Noto Serif Thai',serif;
+  font-size:1.4rem;font-weight:700;color:#fff;
+}
+.map-card p{font-size:0.85rem;color:rgba(255,255,255,0.4);line-height:1.7}
+.btn-map{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--fire),var(--ember));
+  color:#fff;padding:14px 32px;border-radius:6px;
+  text-decoration:none;font-weight:600;font-size:0.9rem;
+  transition:all 0.3s;
+  box-shadow:0 6px 24px rgba(232,74,47,0.35);
+}
+.btn-map:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(232,74,47,0.5)}
+
+/* FOOTER */
+footer{
+  background:#060100;
+  padding:3rem 2rem;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.footer-logo{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:900;font-size:2rem;
+  color:var(--gold);display:block;margin-bottom:0.5rem;
+}
+.footer-sub{font-size:0.75rem;color:rgba(255,255,255,0.2);letter-spacing:2px;margin-bottom:2rem}
+.footer-line{
+  width:1px;height:40px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  margin:0 auto 1.5rem;
+}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.15)}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal{
+  opacity:0;
+  transform:translateY(50px);
+  transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1)}
+.reveal-left.up{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1)}
+.reveal-right.up{opacity:1;transform:translateX(0)}
+
+/* loading screen */
+.loading-screen{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1.5rem;
+  transition:opacity 0.8s,visibility 0.8s;
+}
+.loading-screen.gone{opacity:0;visibility:hidden;pointer-events:none}
+.loading-logo{
+  font-family:'Noto Serif Thai',serif;
+  font-weight:900;font-size:3.5rem;
+  color:var(--gold);
+  animation:loadPulse 1.5s ease-in-out infinite;
+}
+@keyframes loadPulse{0%,100%{opacity:0.6}50%{opacity:1}}
+.loading-bar{
+  width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;
+}
+.loading-fill{
+  height:100%;background:var(--fire);
+  animation:fill 1.5s cubic-bezier(0.16,1,0.3,1) forwards;
+  border-radius:2px;
+}
+@keyframes fill{from{width:0}to{width:100%}}
+.loading-text{font-size:0.7rem;letter-spacing:4px;color:rgba(255,255,255,0.3)}
+
+/* responsive */
+@media(max-width:900px){
+  .about-inner,.contact-inner{grid-template-columns:1fr;gap:3rem}
+  .sig-left,.sig-right{padding:3rem 2rem}
+  .sig-right{width:100%}
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  nav.scrolled{padding:0.8rem 1.5rem}
+}
+
+/* ═══ EPIC MENU CARD ANIMATIONS ═══ */
+@keyframes cardEntrance{
+  0%  {opacity:0;transform:translateY(80px) scale(0.78) rotate(-3deg);filter:blur(12px)}
+  55% {opacity:1;filter:blur(0)}
+  72% {transform:translateY(-12px) scale(1.04) rotate(1.2deg)}
+  87% {transform:translateY(5px) scale(0.99)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+}
+.menu-card.entering{animation:cardEntrance 0.7s cubic-bezier(0.16,1,0.3,1) both}
+
+@keyframes spicePulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(232,74,47,0.9)}
+  50%    {transform:scale(1.6);box-shadow:0 0 0 8px rgba(232,74,47,0)}
+}
+.spice-dot.hot{animation:spicePulse 1.3s ease-in-out infinite}
+.spice-dot.hot:nth-child(2){animation-delay:0.22s}
+.spice-dot.hot:nth-child(3){animation-delay:0.44s}
+
+@keyframes fireFlicker{
+  0%,100%{border-color:rgba(232,74,47,0.3);box-shadow:0 2px 20px rgba(232,74,47,0.08)}
+  28%    {border-color:rgba(240,165,0,0.5); box-shadow:0 2px 40px rgba(240,165,0,0.15)}
+  55%    {border-color:rgba(232,74,47,0.15);box-shadow:0 2px 12px rgba(232,74,47,0.05)}
+  78%    {border-color:rgba(232,74,47,0.55);box-shadow:0 2px 50px rgba(232,74,47,0.2)}
+}
+.menu-card.fire-card:not(.entering){animation:fireFlicker 2.4s ease-in-out infinite}
+
+.fire-card .card-thumb::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background:radial-gradient(ellipse at 50% 110%,rgba(232,74,47,0.35) 0%,transparent 65%);
+  animation:thumbFirePulse 2s ease-in-out infinite;
+}
+@keyframes thumbFirePulse{
+  0%,100%{opacity:0.45}
+  50%    {opacity:1}
+}
+
+.fire-card .card-name::after{
+  content:'';display:block;height:1.5px;margin-top:5px;
+  background:linear-gradient(90deg,var(--fire),var(--saffron),var(--fire));
+  background-size:200% auto;
+  animation:shimmer 2.5s linear infinite;
+  border-radius:2px;
+}
+
+.fire-card .card-cat-tag{background:rgba(232,74,47,0.5);color:#fff}
+
+.menu-card::before{
+  content:'';position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,0.08) 50%,transparent 75%);
+  transform:translateX(-130%);
+  z-index:3;pointer-events:none;
+}
+.menu-card:hover::before{animation:shimmerSweep 0.55s ease forwards}
+@keyframes shimmerSweep{
+  from{transform:translateX(-130%)}
+  to  {transform:translateX(170%)}
+}
+
+@keyframes emojiPop{
+  0%  {transform:scale(1) rotate(0deg)}
+  20% {transform:scale(1.45) rotate(-11deg)}
+  45% {transform:scale(1.3) rotate(7deg)}
+  68% {transform:scale(1.35) rotate(-5deg)}
+  85% {transform:scale(1.22) rotate(2deg)}
+  100%{transform:scale(1.2) rotate(-5deg)}
+}
+.menu-card:hover .card-emoji{animation:emojiPop 0.5s cubic-bezier(0.16,1,0.3,1) forwards}
+
+.card-name{transition:color 0.35s,text-shadow 0.35s}
+.menu-card:hover .card-name{color:var(--gold);text-shadow:0 0 20px rgba(212,160,23,0.5)}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loader">
+  <div class="loading-logo">🌶️ แม่แนบ</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+  <div class="loading-text">กำลังเตรียมความอร่อย...</div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">แม่แนบ</a>
+  <ul class="nav-links">
+    <li><a href="#about">เกี่ยวกับเรา</a></li>
+    <li><a href="#menu">เมนูอาหาร</a></li>
+    <li><a href="#contact">ติดต่อ / แผนที่</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">ข้าวแกงปักษ์ใต้แท้ · ต้นตำรับ · ปรุงด้วยรัก</div>
+    <h1 class="hero-title">
+      แม่แนบ
+      <span class="hero-title-accent">ข้าวแกงปักษ์ใต้</span>
+    </h1>
+    <p class="hero-sub">เผ็ด · เข้มข้น · อร่อยถึงใจ ในทุกจาน</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-fire">🍽️ ดูเมนูทั้งหมด</a>
+      <a href="#contact" class="btn-ghost">📍 ดูแผนที่ร้าน</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>เลื่อนดู</span>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="owner-frame-outer reveal-left">
+      <div class="owner-hexagon">
+        <div class="hex-ring"></div>
+        <div class="photo-container">
+          <img src="owner.jpg" alt="แม่แนบ เจ้าของร้านและแม่ครัวหลัก">
+        </div>
+        <div class="floating-badge">ปักษ์ใต้<br>แท้ 100%</div>
+      </div>
+    </div>
+
+    <div class="about-text reveal-right">
+      <span class="label">✦ เรื่องราวของเรา</span>
+      <h2 class="section-title">รสชาติใต้แท้<br><em>จากรุ่นสู่รุ่น</em></h2>
+      <p class="body-text">
+        ร้านแม่แนบข้าวแกงปักษ์ใต้ คือตัวแทนแห่งรสชาติใต้แท้ที่สืบทอดด้วยความรักและความภูมิใจ
+        ทุกเมนูปรุงจากสูตรต้นตำรับ วัตถุดิบสด คัดสรรทุกวัน
+        เพื่อมอบประสบการณ์ "ข้าวแกงปักษ์ใต้" ที่เข้มข้น เผ็ดร้อน หอมเครื่องเทศ
+        อย่างที่ควรจะเป็น — ไม่ต่างจากที่บ้านทางใต้
+      </p>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-label">เมนูต้นตำรับ</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">วัตถุดิบสด</span></div>
+        <div class="stat"><span class="stat-num">🌶️🌶️🌶️</span><span class="stat-label">เผ็ดจัด ถึงใจ</span></div>
+      </div>
+      <p class="owner-name">แม่แนบ</p>
+      <p class="owner-role">เจ้าของ &amp; แม่ครัวหลัก · ปักษ์ใต้โดยกำเนิด</p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE STRIP -->
+<div class="signature-strip">
+  <div class="sig-left">
+    <h2>🔥 เผ็ดจัด ถึงใจ<br>ปักษ์ใต้ 100%</h2>
+    <p>ทุกช้อนคือประสบการณ์ที่คุณจะไม่ลืม เพราะเราปรุงด้วยสูตรต้นตำรับที่ไม่มีใครเหมือน วัตถุดิบสด เครื่องเทศแท้จากใต้</p>
+  </div>
+  <div class="sig-right">
+    <span style="font-size:3.5rem">🍛</span>
+    <span>มาลองด้วยตัวเอง</span>
+    <a href="tel:0839753630" style="color:var(--gold);font-weight:700;font-size:1.1rem;text-decoration:none">083-975-3630</a>
+  </div>
+</div>
+
+<!-- ═══ MENU ═══ -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <span class="label">✦ เมนูอาหาร</span>
+    <h2 class="section-title">อาหารปักษ์ใต้<br><em>สูตรต้นตำรับ</em></h2>
+    <p class="body-text">ทุกเมนูปรุงสดใหม่ด้วยวัตถุดิบคุณภาพ สูตรที่ถ่ายทอดมาจากใต้แท้ๆ</p>
+    <div class="filter-bar" id="filterBar"></div>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="reveal-left">
+      <span class="label">✦ ติดต่อเรา</span>
+      <h2 class="section-title">มาหาเรา<br><em>ได้เลย!</em></h2>
+      <p class="body-text" style="margin-bottom:2.5rem">เปิดทุกวัน ตั้งแต่เช้าจนหมด มาก่อนหมดนะคะ!</p>
+
+      <a class="contact-item" href="tel:0839753630">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-label">โทรศัพท์</div>
+          <div class="ci-value">083-975-3630</div>
+        </div>
+      </a>
+
+      <a class="contact-item" href="https://maps.app.goo.gl/BLsP1bbx2Xh5z2KJA" target="_blank">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-label">ที่ตั้งร้าน</div>
+          <div class="ci-value">แม่แนบข้าวแกงปักษ์ใต้<br>ตำบลคลองพระอุดม อำเภอลาดหลุมแก้ว<br>จังหวัดปทุมธานี 12140<br><span style="font-size:0.82em;opacity:0.6">คลิกเพื่อดูเส้นทาง Google Maps →</span></div>
+        </div>
+      </a>
+
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <div class="ci-label">เวลาเปิด-ปิด</div>
+          <div class="ci-value">ทุกวัน · เปิดตั้งแต่เช้า<br>จนกว่าอาหารจะหมด</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="map-card">
+        <div class="map-icon-big">🗺️</div>
+        <h3>แม่แนบข้าวแกงปักษ์ใต้</h3>
+        <p>ตำบลคลองพระอุดม อำเภอลาดหลุมแก้ว<br>จังหวัดปทุมธานี 12140</p>
+        <p style="font-size:0.82rem;opacity:0.6;margin-top:-0.5rem">คลิกปุ่มด้านล่างเพื่อนำทางมาหาเรา</p>
+        <a class="btn-map" href="https://maps.app.goo.gl/BLsP1bbx2Xh5z2KJA" target="_blank">
+          📍 เปิด Google Maps
+        </a>
+        <p style="font-size:0.75rem;opacity:0.4;margin-top:0.5rem">โทรนัดล่วงหน้าได้ที่ 083-975-3630</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-line"></div>
+  <span class="footer-logo">แม่แนบ</span>
+  <p class="footer-sub">ข้าวแกงปักษ์ใต้ · ต้นตำรับ · ปรุงด้วยรัก</p>
+  <p class="footer-copy">© 2568 ร้านแม่แนบข้าวแกงปักษ์ใต้ · สงวนลิขสิทธิ์ทุกสูตรความอร่อย 🌶️</p>
+</footer>
+
+<script>
+// ══════════ DATA ══════════
+const menu = [
+  {name:'แกงไตปลา',cat:'แกง',spice:3,emoji:'🍲',desc:'แกงพื้นเมืองปักษ์ใต้สูตรดั้งเดิม รสเข้มข้นหอมเครื่อง',bg:'linear-gradient(135deg,#2D0A00,#5C1A00)'},
+  {name:'แกงกะทิหมูลูกเหรียง',cat:'แกง',spice:2,emoji:'🥘',desc:'ลูกเหรียงกรอบในแกงกะทิรสนุ่มนวลหอมมะพร้าวสด',bg:'linear-gradient(135deg,#1A2D00,#2D4A00)'},
+  {name:'แกงกะทิไก่หน่อไม้',cat:'แกง',spice:2,emoji:'🍛',desc:'ไก่นุ่มกับหน่อไม้กรอบในกะทิเข้มข้นรสกลมกล่อม',bg:'linear-gradient(135deg,#2D1A00,#4A2D00)'},
+  {name:'แกงส้มปลากระพง',cat:'แกง',spice:3,emoji:'🐟',desc:'ปลากระพงสดในแกงส้มปักษ์ใต้รสเปรี้ยวเผ็ดจัดจ้าน',bg:'linear-gradient(135deg,#2D1000,#5C2000)'},
+  {name:'แกงส้มหน่อไม้ปลาทู',cat:'แกง',spice:3,emoji:'🍜',desc:'หน่อไม้กรอบกับปลาทูในแกงส้มรสแซบถึงใจ',bg:'linear-gradient(135deg,#1A1200,#2D2000)'},
+  {name:'แกงเห็ดแครงปลาย่าง',cat:'แกง',spice:2,emoji:'🍄',desc:'เห็ดแครงหอมคู่ปลาย่างในแกงรสเข้มสมุนไพร',bg:'linear-gradient(135deg,#0A2D00,#1A4A10)'},
+  {name:'แกงเขียวหวาน',cat:'แกง',spice:2,emoji:'🌿',desc:'แกงเขียวหวานสไตล์ปักษ์ใต้ หอมกะทิเข้มข้น',bg:'linear-gradient(135deg,#002D10,#004A1A)'},
+  {name:'แกงเทโพปลาเค็ม',cat:'แกง',spice:2,emoji:'🥣',desc:'แกงเทโพรสกลมกล่อมกับปลาเค็มหอมเฉพาะตัว',bg:'linear-gradient(135deg,#1A0A2D,#2D1A4A)'},
+  {name:'ต้มไก่ขมิ้น',cat:'แกง',spice:1,emoji:'🍗',desc:'ไก่ต้มขมิ้นหอมกลิ่นสมุนไพรปักษ์ใต้แท้',bg:'linear-gradient(135deg,#2D2000,#4A3500)'},
+  {name:'ต้มผักกาดดองกระดูกหมู',cat:'แกง',spice:1,emoji:'🍖',desc:'กระดูกหมูอ่อนกับกาดดองรสเปรี้ยวกลมกล่อม',bg:'linear-gradient(135deg,#2D0A0A,#4A1A1A)'},
+  {name:'คั่วกระดูกหมู',cat:'ทอด-ผัด',spice:3,emoji:'🦴',desc:'กระดูกหมูคั่วเครื่องแกงปักษ์ใต้รสเผ็ดจัดจ้าน',bg:'linear-gradient(135deg,#2D0500,#5C0A00)'},
+  {name:'ผัดเผ็ดไก่ลูกเหรียง',cat:'ทอด-ผัด',spice:3,emoji:'🌶️',desc:'ไก่ผัดเผ็ดกับลูกเหรียงหอมเครื่องเทศ เผ็ดระอุ',bg:'linear-gradient(135deg,#2D0000,#5C0000)'},
+  {name:'พริกไก่ใบรา',cat:'ทอด-ผัด',spice:3,emoji:'🍃',desc:'ไก่ผัดพริกใบรา หอมฉุนกลิ่นสมุนไพรใต้',bg:'linear-gradient(135deg,#002D05,#00500A)'},
+  {name:'ปลาดุกยี่หร่า',cat:'ทอด-ผัด',spice:2,emoji:'🐠',desc:'ปลาดุกทอดกรอบเคล้ายี่หร่าหอมตะปุ่มตะป่ำ',bg:'linear-gradient(135deg,#0A0A2D,#1A1A4A)'},
+  {name:'กุนเชียงทอด',cat:'ทอด-ผัด',spice:0,emoji:'🌭',desc:'กุนเชียงทอดกรอบนอกนุ่มในรสหวานหอม',bg:'linear-gradient(135deg,#2D1A00,#3D2A00)'},
+  {name:'ปลากระดี่ทอด',cat:'ทอด-ผัด',spice:0,emoji:'🐟',desc:'ปลากระดี่ทอดกรอบสดใหม่ทุกวัน',bg:'linear-gradient(135deg,#002A2D,#004A4A)'},
+  {name:'ปลาโอแดดเดียวทอด',cat:'ทอด-ผัด',spice:0,emoji:'🐡',desc:'ปลาโอแดดเดียวทอดกรอบหอมควันเฉพาะตัว',bg:'linear-gradient(135deg,#1A1A00,#2D2D00)'},
+  {name:'สามชั้นทอดเกลือ',cat:'ทอด-ผัด',spice:0,emoji:'🥓',desc:'หมูสามชั้นทอดเกลือกรอบนอกนุ่มใน อร่อยสุดๆ',bg:'linear-gradient(135deg,#2D0A0A,#3D1515)'},
+  {name:'หมูหวาน',cat:'ทอด-ผัด',spice:0,emoji:'🍡',desc:'หมูหวานรสกลมกล่อม หอมน้ำตาลปี๊บแท้',bg:'linear-gradient(135deg,#2D1500,#4A2500)'},
+  {name:'ผัดผัก',cat:'ทอด-ผัด',spice:1,emoji:'🥦',desc:'ผักสดผัดน้ำมันหอย กรอบสีสวยน่าทาน',bg:'linear-gradient(135deg,#002D0A,#004A15)'},
+  {name:'ผัดหัวไชโป๊',cat:'ทอด-ผัด',spice:0,emoji:'🥕',desc:'หัวไชโป๊ผัดไข่รสกลมกล่อม หอมหวานน่าทาน',bg:'linear-gradient(135deg,#2D1A00,#3D2800)'},
+  {name:'ขนมจีนน้ำยา',cat:'ขนมจีน',spice:2,emoji:'🍜',desc:'ขนมจีนน้ำยาปักษ์ใต้สูตรต้นตำรับ รสชาติจัดจ้าน',bg:'linear-gradient(135deg,#2D1000,#4A2000)'},
+  {name:'น้ำยากะทิ',cat:'ขนมจีน',spice:1,emoji:'🥥',desc:'น้ำยากะทิเข้มข้นหอมมะพร้าวสด รสนุ่มนวล',bg:'linear-gradient(135deg,#1A2D1A,#2D4A2D)'},
+  {name:'น้ำยาปู',cat:'ขนมจีน',spice:2,emoji:'🦀',desc:'น้ำยาปูสดรสเข้มข้นกลมกล่อม หอมเนื้อปู',bg:'linear-gradient(135deg,#2D0A00,#4A1500)'},
+  {name:'น้ำยาป่า',cat:'ขนมจีน',spice:3,emoji:'🌿',desc:'น้ำยาป่าสมุนไพรรสจัดแบบปักษ์ใต้แท้ๆ',bg:'linear-gradient(135deg,#002D05,#00400A)'},
+  {name:'น้ำยาใต้',cat:'ขนมจีน',spice:3,emoji:'🍲',desc:'น้ำยาสไตล์ใต้แท้ รสเผ็ดเข้มข้นจัดจ้าน',bg:'linear-gradient(135deg,#2D0500,#500A00)'},
+  {name:'ไข่พะโล้',cat:'ไข่',spice:0,emoji:'🥚',desc:'ไข่พะโล้ตุ๋นนุ่มในน้ำพะโล้หอมเครื่องเทศ',bg:'linear-gradient(135deg,#2D1A00,#3D2800)'},
+  {name:'ไข่ดาวทอด',cat:'ไข่',spice:0,emoji:'🍳',desc:'ไข่ดาวทอดกรอบขอบ นุ่มใน เมนูคลาสสิค',bg:'linear-gradient(135deg,#1A1000,#2D2000)'},
+  {name:'ไข่ต้ม',cat:'ไข่',spice:0,emoji:'🥚',desc:'ไข่ต้มสดใหม่ทุกวัน เนื้อแน่น รสดี',bg:'linear-gradient(135deg,#1A1A1A,#2D2D2D)'},
+  {name:'ไข่เค็ม',cat:'ไข่',spice:0,emoji:'🧂',desc:'ไข่เค็มรสเค็มกลมกล่อม คู่ข้าวร้อนๆ อร่อยสุดๆ',bg:'linear-gradient(135deg,#001A2D,#002A4A)'},
+];
+
+const cats = ['ทั้งหมด','แกง','ทอด-ผัด','ขนมจีน','ไข่'];
+
+// filter bar
+const fb = document.getElementById('filterBar');
+cats.forEach((c,i) => {
+  const b = document.createElement('button');
+  b.className = 'filter-btn' + (i===0?' active':'');
+  b.textContent = c === 'ทอด-ผัด' ? 'ทอด & ผัด' : c;
+  b.dataset.cat = c;
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderMenu(c);
+  });
+  fb.appendChild(b);
+});
+
+function renderMenu(filter) {
+  const grid = document.getElementById('menuGrid');
+  const items = filter === 'ทั้งหมด' ? menu : menu.filter(m => m.cat === filter);
+  grid.innerHTML = '';
+  items.forEach((item, idx) => {
+    const dots = [1,2,3].map(d => `<div class="spice-dot${d<=item.spice?' hot':''}"></div>`).join('');
+    const card = document.createElement('div');
+    card.className = 'menu-card' + (item.spice >= 3 ? ' fire-card' : '');
+    card.style.animationDelay = (idx * 0.08) + 's';
+    card.innerHTML = `
+      <div class="card-thumb" style="--bg:${item.bg}">
+        <div class="card-thumb-bg" style="background:${item.bg}"></div>
+        <div class="card-emoji">${item.emoji}</div>
+        ${item.spice > 0 ? `<div class="spice-level">${dots}</div>` : ''}
+        <div class="card-cat-tag">${item.cat}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${item.name}</div>
+        <div class="card-desc">${item.desc}</div>
+      </div>`;
+    grid.appendChild(card);
+    card.classList.add('entering');
+    setTimeout(() => {
+      card.classList.remove('entering');
+      card.style.animationDelay = '';
+    }, (0.7 + idx * 0.08) * 1000 + 100);
+  });
+}
+renderMenu('ทั้งหมด');
+
+// marquee
+const marqueeItems = ['แกงไตปลา','ข้าวแกงปักษ์ใต้','ผัดเผ็ด','เผ็ดจัด ถึงใจ','ต้นตำรับ','แกงส้ม','กะทิสด','สูตรใต้แท้','🌶️','คั่วกระดูกหมู','ขนมจีนน้ำยา','ปักษ์ใต้ 100%','🍛','น้ำยาปู'];
+const t = document.getElementById('marqueeTrack');
+const doubled = [...marqueeItems,...marqueeItems];
+doubled.forEach((item,i) => {
+  const s = document.createElement('span');
+  s.className = 'marquee-item';
+  s.innerHTML = item + (i < doubled.length - 1 ? ' <span class="marquee-dot">✦</span>' : '');
+  t.appendChild(s);
+});
+
+// particles
+const pContainer = document.getElementById('particles');
+for(let i=0;i<30;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    bottom:${Math.random()*20}%;
+    animation-duration:${4+Math.random()*6}s;
+    animation-delay:${Math.random()*6}s;
+    width:${2+Math.random()*3}px;
+    height:${2+Math.random()*3}px;
+    background:${Math.random()>0.5?'#E84A2F':'#D4A017'};
+  `;
+  pContainer.appendChild(p);
+}
+
+// cursor
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('curRing');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(()=>{
+    curRing.style.left = e.clientX + 'px';
+    curRing.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+// nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('up'); });
+}, {threshold: 0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+
+// loading
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('gone');
+  }, 1800);
+});
+</script>
+</body>
+</html>
